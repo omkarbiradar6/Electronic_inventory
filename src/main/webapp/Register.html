@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: pink;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .box {
+        background: white;
+        padding: 30px 40px;
+        border-radius: 12px;
+        width: 380px;
+     
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 6px;
+        border: 1px solid gray;
+    }
+    
+    
+
+  
+  
+</style>
+
+<script>
+function validateForm() {
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("pass").value;
+    let cpass = document.getElementById("cpass").value;
+
+
+    if(email.trim() === "" || pass.trim() === "" || cpass.trim() === ""){
+        alert("All fields are required");
+        return false;
+    }
+
+   
+    if(!email.endsWith("@gmail.com")){
+        alert("Email must end with @gmail.com");
+        return false;
+    }
+
+  
+    if(pass !== cpass){
+        alert("Password and Confirm Password should be same");
+        return false;
+    }
+
+    return true;  
+}
+</script>
+</head>
+<body>
+
+<div class="box">
+
+
+	<center>
+	<h1>
+	
+		Welcome to Registration <br>
+		
+		Register here<br><br><br>
+		<form action="reg" method="post" onsubmit="return validateForm()">
+			UserName<input type="text" name="uname" id="username"  placeholder="Full Name" required><br><br>
+			mailid<input type="text" name="umail" id="email" placeholder="Email Address" required><br><br>
+			Password<input type="password" name="upwd" id="pass" placeholder="Password" minlength="8" required><br><br>
+			
+			Conform Password<input type="password" id="cpass" name="ucpswd"><br><br>
+			
+			
+			<input type="submit" value="Register!!"><br><br> 
+			
+		</form>
+		
+		
+		
+	</h1>
+	
+	</div>
+</body>
+</html>
